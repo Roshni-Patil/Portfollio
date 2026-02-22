@@ -35,7 +35,7 @@
 <section id="hero">
   <div class="hero-badge">
     <div class="badge-dot"></div>
-    Available for DevOps / SRE Roles
+    Available for DevOps / SRE / OpenShift Roles
   </div>
   <h1 class="hero-name">
     <span id="heroTyping" class="typed-name"></span><span class="cursor-blink">|</span>
@@ -48,7 +48,7 @@
   <div class="hero-btns">
     <a href="#projects" class="btn btn-glow"><i class="fas fa-rocket"></i> View Projects</a>
     <a href="#contact"  class="btn btn-outline"><i class="fas fa-paper-plane"></i> Get in Touch</a>
-    <a href="resume/ROSHNI-PATIL.pdf" target="_blank" download class="btn btn-outline"><i class="fas fa-download"></i> Resume</a>
+    <a href="resume/RoshniPatil.pdf" target="_blank" download class="btn btn-outline"><i class="fas fa-download"></i> Resume</a>
     
   </div>
   <div class="hero-scroll">
@@ -70,7 +70,6 @@
   <h2 class="section-title reveal">A little about <span>me</span></h2>
 
   <div class="about-grid">
-    <!-- Photo — replace 'images/profile1.jpeg' with your actual image path -->
     <div class="about-photo-wrap reveal">
       <div class="about-photo-frame" style="width:280px;height:280px;">
         <!-- animated rings -->
@@ -86,7 +85,7 @@
         <div class="about-badge bot">
           <div class="live-dot-a"></div> Open to Opportunities
         </div>
-        <!-- <div class="about-badge top">⭐ 5× Red Hat Certified</div> -->
+        <div class="about-badge top">⭐ 5× Red Hat Certified</div>
       </div>
     </div>
 
@@ -106,7 +105,7 @@
       </p>
 
       <div class="about-stats reveal">
-        <!-- <div class="stat-box"><div class="num">5+</div><div class="lbl">Red Hat Certs</div></div> -->
+        <div class="stat-box"><div class="num">5+</div><div class="lbl">Red Hat Certs</div></div>
         <div class="stat-box"><div class="num">3+</div><div class="lbl">Years Exp</div></div>
       </div>
 
@@ -114,7 +113,7 @@
         <a href="https://github.com/Roshni-Patil" target="_blank" class="btn btn-glow">
           <i class="fab fa-github"></i> GitHub
         </a>
-        <a href="resume/RoshniPatilResume.pdf" download class="btn btn-outline">
+        <a href="resume/RoshniPatil.pdf" download class="btn btn-outline">
           <i class="fas fa-file-alt"></i> Download Resume
         </a>
       </div>
@@ -260,33 +259,102 @@
   <p class="section-label reveal">Say Hello</p>
   <h2 class="section-title reveal" style="text-align:center">Let's <span>Connect</span></h2>
   <p class="contact-sub reveal">
-    Open to DevOps / SRE roles, collaborations, and interesting conversations about
+    Open to DevOps / SRE / OpenShift roles, collaborations, and interesting conversations about
     Kubernetes, OpenShift, and cloud infrastructure.
   </p>
-  <div class="contact-cards reveal">
-    <a href="mailto:rosnhnipatil@gmail.com" class="contact-card">
-      <i class="fas fa-envelope"></i>
-      <div class="c-label">Email</div>
-      <div class="c-value">rosnhnipatil@gmail.com</div>
 
- 
-    </a>
-    <a href="https://www.linkedin.com/in/patilroshni/" target="_blank" class="contact-card">
-      <i class="fab fa-linkedin"></i>
-      <div class="c-label">LinkedIn</div>
-      <div class="c-value">Roshni Patil</div>
-    </a>
-    <a href="https://github.com/Roshni-Patil" target="_blank" class="contact-card">
-      <i class="fab fa-github"></i>
-      <div class="c-label">GitHub</div>
-      <div class="c-value">Roshni-Patil</div>
-    </a>
+<div class="contact-layout reveal">
+
+    <!-- ── Contact Form ── -->
+    <div class="contact-form-wrap">
+      <form id="contactForm" action="https://formspree.io/f/xqedynoo" method="POST">
+        <div class="form-group">
+          <label for="fname">Your Name</label>
+          <input type="text" id="fname" name="name" placeholder="Jane Doe" required/>
+        </div>
+        <div class="form-group">
+          <label for="femail">Your Email</label>
+          <input type="email" id="femail" name="email" placeholder="jane@example.com" required/>
+        </div>
+        <div class="form-group">
+          <label for="fmsg">Message</label>
+          <textarea id="fmsg" name="message" rows="5" placeholder="Hi Roshni, I'd love to connect about..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-glow form-submit" id="submitBtn">
+          <i class="fas fa-paper-plane"></i> Send Message
+        </button>
+        <!-- Success / Error messages -->
+        <div class="form-success" id="formSuccess">
+          <i class="fas fa-check-circle"></i> Message sent! I'll get back to you soon.
+        </div>
+        <div class="form-error" id="formError">
+          <i class="fas fa-exclamation-circle"></i> Something went wrong. Please try again.
+        </div>
+      </form>
+    </div>
+
+    <!-- ── Social Cards ── -->
+    <div class="contact-socials">
+      <a href="https://linkedin.com/in/patilroshni" target="_blank" class="contact-card">
+        <i class="fab fa-linkedin"></i>
+        <div class="c-label">LinkedIn</div>
+        <div class="c-value">roshnipatil</div>
+      </a>
+      <a href="https://github.com/Roshni-Patil" target="_blank" class="contact-card">
+        <i class="fab fa-github"></i>
+        <div class="c-label">GitHub</div>
+        <div class="c-value">Roshni-Patil</div>
+      </a>
+
+
   </div>
 </section>
 
+
+<!-- Formspree contact form handler -->
+<script>
+  const form = document.getElementById('contactForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const successMsg = document.getElementById('formSuccess');
+  const errorMsg = document.getElementById('formError');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+    successMsg.style.display = 'none';
+    errorMsg.style.display = 'none';
+
+    try {
+      const res = await fetch('https://formspree.io/f/xqedynoo', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      });
+      if (res.ok) {
+        successMsg.style.display = 'flex';
+        form.reset();
+        submitBtn.innerHTML = '<i class="fas fa-check"></i> Sent!';
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+        }, 3000);
+      } else {
+        throw new Error('Failed');
+      }
+    } catch {
+      errorMsg.style.display = 'block';
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+    }
+  });
+</script>
+
+
+
 <!-- ==================== FOOTER ==================== -->
 <footer>
-  <p>Designed &amp; built with <span>♥</span> by Roshni Patil &nbsp;·&nbsp; <span>2025</span></p>
+  <p>Designed &amp; built with <span>❤️</span> by Roshni Patil &nbsp;·&nbsp; <span>2026</span></p>
 </footer>
 
 <!-- Script — loaded last so DOM is ready -->
